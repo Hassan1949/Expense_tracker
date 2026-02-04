@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Expense - Personal Expense Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header-section edit-mode">
+            <h1 class="main-heading">
+                <i class="fa-solid fa-money-bill-transfer main-icon"></i> 
+                Edit Expense Record
+            </h1>
+            <p class="sub-heading">Update your transaction details below</p>
+            <div class="header-underline"></div>
+        </header>
+
+        <section class="form-section">
+            <form action="/update/{{ expense.id }}" method="POST" class="expense-form">
+                
+                <div class="input-group">
+                    <label>Amount (PKR):</label>
+                    <input type="number" name="amount" value="{{ expense.amount }}" required step="any">
+                </div>
+
+                <div class="input-group">
+                    <label>Category:</label>
+                    <select name="category" required>
+                        <option value="Food" {% if expense.category == 'Food' %}selected{% endif %}>Food</option>
+                        <option value="Transport" {% if expense.category == 'Transport' %}selected{% endif %}>Transport</option>
+                        <option value="Utilities" {% if expense.category == 'Utilities' %}selected{% endif %}>Utilities</option>
+                        <option value="Entertainment" {% if expense.category == 'Entertainment' %}selected{% endif %}>Entertainment</option>
+                        <option value="Other" {% if expense.category == 'Other' %}selected{% endif %}>Other</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Date:</label>
+                    <input type="date" name="date" value="{{ expense.date }}" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Description:</label>
+                    <input type="text" name="description" value="{{ expense.description }}" required>
+                </div>
+                
+                <div class="button-group">
+                    <button type="submit" class="btn-add">Update Record</button>
+                    <a href="/" class="btn-cancel" style="text-decoration: none; padding: 10px; color: gray;">Cancel</a>
+                </div>
+            </form>
+        </section>
+    </div>
+</body>
+</html>

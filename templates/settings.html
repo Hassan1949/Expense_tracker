@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Settings | SmartTracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; margin: 0; background: #f8fafc; }
+        nav { background: white; padding: 12px 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f1f5f9; }
+        .settings-card { max-width: 600px; margin: 50px auto; background: white; padding: 40px; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .danger-zone { margin-top: 30px; padding: 20px; border: 1px solid #fee2e2; border-radius: 15px; background: #fffafb; }
+        .btn-danger { background: #ef4444; color: white; border: none; padding: 12px 24px; border-radius: 10px; font-weight: 700; cursor: pointer; width: 100%; transition: 0.3s; }
+        .btn-danger:hover { background: #dc2626; transform: translateY(-2px); }
+        .btn-secondary { display: block; text-align: center; text-decoration: none; background: #f1f5f9; color: #475569; padding: 12px; border-radius: 10px; font-weight: 600; margin-top: 15px; }
+        .help-section { margin-bottom: 30px; padding: 25px; background: #eff6ff; border-radius: 15px; border: 1px solid #dbeafe; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div style="font-weight: 800; font-size: 18px; color: #0f172a;">SmartTracker <span style="color: #3b4ad0;">Settings</span></div>
+        <a href="/dashboard" style="text-decoration: none; color: #3b4ad0; font-weight: 700;">Back to Dashboard</a>
+    </nav>
+
+    <div class="settings-card">
+        <h2 style="margin-top: 0;">Account Settings</h2>
+        <p style="color: #64748b;">Manage your data and account preferences here.</p>
+        
+        <div id="help" class="help-section">
+            <h3 style="color: #1e40af; margin-top: 0;">📖 User Guidelines</h3>
+            <ul style="color: #1e40af; font-size: 14px; line-height: 1.8; padding-left: 20px;">
+                <li><b>Dashboard:</b> Add your daily expenses and visualize spending patterns through interactive charts.</li>
+                <li><b>History:</b> View all past transactions. You can also edit incorrect entries or delete specific records.</li>
+                <li><b>Profile:</b> Click on the user icon to see a quick summary of your total spending and transaction count.</li>
+                <li><b>Delete Records:</b> Use the option below if you want to clear all data and start fresh.</li>
+            </ul>
+        </div>
+
+        <div class="danger-zone">
+            <h3 style="color: #ef4444; margin-top: 0;">Danger Zone</h3>
+            <p style="font-size: 14px; color: #7f8c8d;">Deleting all records will permanently remove your entire expense history. This action cannot be undone.</p>
+            <form action="/delete_all" method="POST" onsubmit="return confirm('Are you sure you want to delete all records? This action is permanent and cannot be reversed!');">
+                <button type="submit" class="btn-danger">Delete All Transactions</button>
+            </form>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid #f1f5f9; margin: 30px 0;">
+        <a href="/" class="btn-secondary">Back to Welcome Page</a>
+    </div>
+</body>
+</html>
